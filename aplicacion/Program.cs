@@ -1,15 +1,20 @@
+﻿using aplicacion.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-builder.Services.AddRazorPages();
+// Agregar servicios
+builder.Services.AddControllersWithViews();
+
+// Servicios personalizados
+builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<NotificacionService>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Configuración del pipeline HTTP
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+    app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
 }
 
@@ -20,6 +25,11 @@ app.UseRouting();
 
 app.UseAuthorization();
 
-app.MapRazorPages();
+// 💡 Se agregó esta línea para mapear correctamente los ApiControllers
+app.MapControllers();
+
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Account}/{action=Login}/{id?}");
 
 app.Run();

@@ -1,5 +1,6 @@
 ﻿using MySql.Data.MySqlClient;
 using Microsoft.Extensions.Configuration;
+
 namespace aplicacion.Services
 {
     public class AuthService
@@ -8,21 +9,18 @@ namespace aplicacion.Services
 
         public AuthService(IConfiguration configuration)
         {
-            _connectionString =
-                configuration.GetConnectionString("MySqlConnection");
+            _connectionString = configuration.GetConnectionString("MySqlConnection");
         }
 
         public bool ValidarUsuario(string usuario, string password)
         {
             using var conn = new MySqlConnection(_connectionString);
-
             conn.Open();
 
-            string sql =
-                @"SELECT COUNT(*)
-                  FROM tbl_usuarios
-                  WHERE usr=@usr
-                  AND pwd=@pwd";
+            string sql = @"SELECT COUNT(*)
+                   FROM tbl_cre
+                   WHERE Usuario = @usr
+                   AND Contraseña = @pwd";
 
             using var cmd = new MySqlCommand(sql, conn);
 

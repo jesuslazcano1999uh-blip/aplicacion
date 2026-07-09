@@ -2,7 +2,7 @@
 using aplicacion.Models;
 using aplicacion.Services;
 
-namespace app_to_do.Controllers
+namespace aplicacion.Controllers
 {
     public class AccountController : Controller
     {
@@ -27,7 +27,7 @@ namespace app_to_do.Controllers
 
             bool valido =
                 _authService.ValidarUsuario(
-                    model.Email,
+                    model.Usuario,
                     model.Password);
 
             if (valido)
